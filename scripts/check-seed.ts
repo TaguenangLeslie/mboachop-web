@@ -7,6 +7,7 @@ import {
   ProductSchema,
   StoredOrderSchema,
 } from "../src/model/schemas.ts";
+import { VendorSchema } from "../src/model/vendor-schema.ts";
 
 const read = (file: string): unknown =>
   JSON.parse(readFileSync(`public/data/${file}`, "utf8"));
@@ -25,5 +26,6 @@ function check(title: string, schema: z.ZodType, data: unknown): void {
 }
 
 check("products.json as Product[]", ProductSchema, read("products.json"));
+check("vendors.json as Vendor[]", VendorSchema, read("vendors.json"));
 check("orders.json as StoredOrder[]", StoredOrderSchema, read("orders.json"));
 check("orders.json as API Order[]", OrderSchema, read("orders.json"));

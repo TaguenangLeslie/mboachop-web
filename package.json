@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "ssr": "node scripts/ssr.ts",
+    "ssr:serve": "node scripts/serve-ssr.ts",
     "seed": "node scripts/check-seed.ts"
   },
   "dependencies": {

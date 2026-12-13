@@ -1,3 +1,4 @@
+import { rememberVendor } from "./lib/last-vendor.ts";
 import { loadMenu } from "./lib/load-menu.ts";
 import { MENU_URL } from "./lib/menu.ts";
 import { renderMenu } from "./menu/render-dom.ts";
@@ -5,7 +6,10 @@ import { renderMenu } from "./menu/render-dom.ts";
 const root = document.querySelector<HTMLElement>("#app");
 if (root) {
   loadMenu(MENU_URL)
-    .then((menu) => renderMenu(root, menu))
+    .then((menu) => {
+      rememberVendor(menu.vendor.id);
+      renderMenu(root, menu);
+    })
     .catch((error: Error) => {
       root.textContent = `Sorry, the menu did not load (${error.message}).`;
     });
