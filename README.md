@@ -1,37 +1,34 @@
-# MboaChop Web — Unit 2 project
+# MboaChop Web — Unit 3 project
 
-The project students build in RIA 305 Unit 2 (*TypeScript for the Browser*). It
-continues the Unit 1 project (the menu of Chez Maman Suzanne as MPA, SPA and SSR)
-and adds the typed model of MboaChop Web: catalogue and order types derived by
-hand from the binding specs, Zod schemas that check the seed at the boundary, a
-typed `fetchJson<T>`, the order status as an exhaustive union, and the basket
-with its limits and totals in whole FCFA, tested with Vitest (including
-property-style tests written by hand).
+The project students build in RIA 305 Unit 3 (*DOM, Events and Accessibility*).
+It continues the Unit 2 project (the typed model: catalogue, orders, basket and
+totals in whole FCFA) and adds the customer page `basket.html`: a vanilla-DOM
+basket widget drawn from Unit 2's basket model, operated with mouse, keyboard
+and screen reader, and checked by tests (Testing Library queries by role and
+name, user-event keyboard runs, a small rule checker, contrast computed in code).
 
 ```sh
-npm ci             # once: installs what package-lock.json pins (zod included)
-npm test           # every checkpoint; npm test -- unit2/step07 runs one step
+npm ci             # once: installs what package-lock.json pins (no new package)
+npm test           # every checkpoint; npm test -- unit3/step07 runs one step
 npm run typecheck  # tsc --noEmit: Vitest does not type-check, tsc does
-npm run seed       # check public/data against the schemas
-npm run dev        # the Unit 1 page, unchanged, at http://localhost:5173/
-npm run build      # type-check, then production build in dist/
+npm run dev        # http://localhost:5173/basket.html (and Unit 1's menu at /)
+npm run build      # type-check, then production build of both pages in dist/
 ```
 
-| Folder | What it holds |
+| Path | What it holds |
 |---|---|
-| `public/data/` | Unit 1's menu, and `products.json`, `orders.json`, `vendors.json` copied from the course seed |
-| `src/model/` | `catalogue.ts`, `orders.ts` (types from the specs), `guards.ts`, `schemas.ts` (Zod), `status.ts` |
-| `src/basket/` | `basket.ts` (operations and limits), `totals.ts` (FCFA totals, request body) |
-| `src/lib/` | Unit 1's modules, `money.ts` (now refuses non-whole amounts), `fetch-json.ts`, `load-shop.ts` |
-| `src/lab/` | Unit 1's event-loop experiments and Unit 2's `recap.ts` |
-| `src/checkpoints/unit1/` | Unit 1's checkpoints, moved here unchanged except for their import paths |
-| `src/checkpoints/unit2/` | one test file per Unit 2 step, and the helpers `data.ts`, `seed.ts`, `fake-fetch.ts`, `property.ts` |
-| `scripts/` | `ssr.ts` (Unit 1), `check-seed.ts` (`npm run seed`) |
-| `steps/` | `manifest.json` (which step adds which file; `00` is what Unit 1 left) and `00/`, the Unit 1 versions of the four files Unit 2 changes |
+| `basket.html` | the customer page: landmarks, headings, labels, a toolbar, a status region and two `<template>`s |
+| `public/basket.css` | its stylesheet; colours as tokens (`--ink`, `--muted`, ...) checked for contrast |
+| `src/customer.ts` | the page's entry: loads `/data/products.json` (Zod-checked) and mounts the widget |
+| `src/widget/` | `dom.ts` (`$`, `cloneTemplate`), `catalogue.ts`, `basket-view.ts` (lines updated in place), `change.ts` (the `basketchange` event), `basket-widget.ts` (delegated listeners), `messages.ts` (live region), `toolbar.ts` (roving tabindex), `focus.ts` (focus after removal) |
+| `src/lab/propagation.ts` | Step 5's experiment: one click traced through capture, target and bubble |
+| `src/a11y/` | `audit.ts` (six automated rules, built on Testing Library's role queries), `contrast.ts` (WCAG contrast ratio) |
+| `src/checkpoints/unit3/` | one test file per Unit 3 step, and the helpers `page.ts` (load and mount the page in jsdom) and `walk.ts` (keyboard walk-through) |
+| `steps/` | `manifest.json` (which step adds which file; `00` is what Unit 2 left), `00/` (Unit 2's versions of the four files Unit 3 changes) and `01/`, `02/`, `06/`–`09/` (intermediate versions of files a later step changes) |
 | `exercises/exNN/` | lecturer copy: the solution of each "Try it" exercise and its acceptance test, as files to copy over the project |
 | `pitfalls/` | the wrong versions quoted in the pitfall boxes and the debugging corner |
 
-Copied from Unit 1 (final state): everything except its `steps/`, `exercises/`
-and `pitfalls/`; its checkpoints moved from `src/checkpoints/` to
-`src/checkpoints/unit1/`. Changed: `package.json` and the lock file (zod, the
-`seed` script, version 0.2.0), `src/lib/money.ts` (`isFcfa`, `RangeError`).
+Copied from Unit 2 (final state): everything except its `steps/`, `exercises/`
+and `pitfalls/`, unchanged. Changed: `package.json` and the lock file (version
+0.3.0 only: no new package), `vite.config.ts` (a second page in the build),
+this README.
